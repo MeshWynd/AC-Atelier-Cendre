@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#090909" />
+    <meta name="description" content="ATELIER CENDRE — A cinematic photography and visual storytelling studio. Fashion editorial, film and portrait direction." />
+    <meta property="og:title" content="ATELIER CENDRE — Cinematic Photography Studio" />
+    <meta property="og:description" content="Ash, silver and shadow. A visual storytelling studio for editorial, film and fashion." />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Custom -->
+    <link rel="stylesheet" href="/style.css" />
+
+    <title>ATELIER CENDRE — Cinematic Photography & Visual Storytelling</title>
+    <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
+    <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
+</head>
+<body>
+    <noscript>You need to enable JavaScript to run this experience.</noscript>
+    <div id="root" style="display:none;"></div>
+
+    <!-- ============ GRAIN OVERLAY ============ -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- ============ CUSTOM CURSOR ============ -->
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-label"></span></div>
+
+    <!-- ============ SCROLL PROGRESS BAR ============ -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ============ LOADER ============ -->
+    <div class="loader" id="loader" data-testid="page-loader">
+        <div class="loader-inner">
+            <div class="loader-brand">
+                <span class="loader-brand-tag">CINEMA · EDITORIAL · FILM</span>
+                <h1 class="loader-brand-name"><span>Atelier</span><em>Cendre</em></h1>
+            </div>
+            <div class="loader-count">
+                <span id="loaderCount">00</span><i>%</i>
+            </div>
+            <div class="loader-bar"><span id="loaderBar"></span></div>
+        </div>
+    </div>
+
+    <!-- ============ NAVIGATION ============ -->
+    <header class="site-nav" id="siteNav" data-testid="site-nav">
+        <a href="#hero" class="nav-brand" data-testid="nav-brand">
+            <span class="brand-mark">AC</span>
+            <span class="brand-name">Atelier Cendre</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+            <a href="#about" class="nav-link" data-testid="nav-about">Studio</a>
+            <a href="#stories" class="nav-link" data-testid="nav-stories">Stories</a>
+            <a href="#portfolio" class="nav-link" data-testid="nav-portfolio">Work</a>
+            <a href="#services" class="nav-link" data-testid="nav-services">Services</a>
+            <a href="#gallery" class="nav-link" data-testid="nav-gallery">Gallery</a>
+            <a href="#contact" class="nav-link" data-testid="nav-contact">Contact</a>
+        </nav>
+        <div class="nav-right">
+            <a href="#contact" class="nav-cta magnetic" data-testid="nav-cta"><span>Commission</span><i class="bi bi-arrow-up-right"></i></a>
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu" data-testid="nav-toggle">
+                <span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============ FULLSCREEN MENU ============ -->
+    <div class="fs-menu" id="fsMenu" aria-hidden="true" data-testid="fs-menu">
+        <div class="fs-menu-inner">
+            <div class="fs-menu-meta">
+                <span class="fs-menu-tag">MENU · N°01</span>
+                <span class="fs-menu-city">PARIS · MILANO · NEW YORK</span>
+            </div>
+            <ul class="fs-menu-list">
+                <li><a href="#about" data-testid="fs-menu-about"><em>01</em><span>Studio</span></a></li>
+                <li><a href="#stories" data-testid="fs-menu-stories"><em>02</em><span>Stories</span></a></li>
+                <li><a href="#portfolio" data-testid="fs-menu-portfolio"><em>03</em><span>Portfolio</span></a></li>
+                <li><a href="#showreel" data-testid="fs-menu-showreel"><em>04</em><span>Showreel</span></a></li>
+                <li><a href="#services" data-testid="fs-menu-services"><em>05</em><span>Services</span></a></li>
+                <li><a href="#gallery" data-testid="fs-menu-gallery"><em>06</em><span>Gallery</span></a></li>
+                <li><a href="#contact" data-testid="fs-menu-contact"><em>07</em><span>Contact</span></a></li>
+            </ul>
+            <div class="fs-menu-footer">
+                <div>
+                    <small>Studio</small>
+                    <p>14 Rue de la Cendre<br/>75003 Paris</p>
+                </div>
+                <div>
+                    <small>Direct</small>
+                    <p>hello@ateliercendre.com<br/>+33 1 42 78 09 12</p>
+                </div>
+                <div class="fs-menu-socials">
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="Vimeo">VM</a>
+                    <a href="#" aria-label="Behance">BE</a>
+                    <a href="#" aria-label="LinkedIn">LN</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="smooth-content">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero" id="hero" data-testid="hero-section">
+            <div class="hero-video">
+                <video autoplay loop muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=srgb&fm=jpg&q=85">
+                    <source src="https://videos.pexels.com/video-files/2795171/2795171-hd_1920_1080_25fps.mp4" type="video/mp4" />
+                    <source src="https://videos.pexels.com/video-files/2795750/2795750-hd_1920_1080_25fps.mp4" type="video/mp4" />
+                </video>
+                <div class="hero-video-overlay"></div>
+                <div class="hero-vignette"></div>
+            </div>
+
+            <div class="hero-lights" aria-hidden="true">
+                <span class="light l1"></span>
+                <span class="light l2"></span>
+                <span class="light l3"></span>
+            </div>
+
+            <div class="hero-inner">
+                <div class="hero-topline">
+                    <span class="line"></span>
+                    <span class="tag">CINÉMA · ÉDITORIAL · N°XVIII</span>
+                </div>
+
+                <h1 class="hero-title" data-split="true">
+                    <span class="l">Shadows</span>
+                    <span class="l"><em>rendered</em> in</span>
+                    <span class="l">silver &amp; ash.</span>
+                </h1>
+
+                <p class="hero-sub" data-split="lines">
+                    A visual storytelling atelier for houses of fashion, cinema and craft — sculpting portraits, films and editorial narratives from the softest half-light.
+                </p>
+
+                <div class="hero-ctas">
+                    <a href="#portfolio" class="btn-lux magnetic" data-testid="hero-cta-work">
+                        <span class="btn-lux-text"><span>View the Work</span><span>Enter the Room</span></span>
+                        <span class="btn-lux-arrow"><i class="bi bi-arrow-right"></i></span>
+                    </a>
+                    <a href="#showreel" class="btn-ghost magnetic" data-testid="hero-cta-showreel">
+                        <span class="dot"></span> Play Showreel <em>02:14</em>
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <div class="meta-block">
+                        <small>Est.</small>
+                        <p>MMXIV · Paris</p>
+                    </div>
+                    <div class="meta-block">
+                        <small>Recognized by</small>
+                        <p>British Journal of Photography · Vogue Italia · IDA</p>
+                    </div>
+                    <div class="meta-block">
+                        <small>Currently</small>
+                        <p>Booking Spring / Summer</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#about" class="hero-scroll" data-testid="hero-scroll">
+                <span>Scroll</span>
+                <span class="line"></span>
+                <em>Chapter 01</em>
+            </a>
+        </section>
+
+        <!-- ============ MARQUEE ============ -->
+        <section class="marquee-band" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Fashion Editorial</span><span>·</span>
+                <span>Cinematic Portrait</span><span>·</span>
+                <span>Brand Film</span><span>·</span>
+                <span>Campaign Direction</span><span>·</span>
+                <span>Look Book</span><span>·</span>
+                <span>Fashion Editorial</span><span>·</span>
+                <span>Cinematic Portrait</span><span>·</span>
+                <span>Brand Film</span><span>·</span>
+                <span>Campaign Direction</span><span>·</span>
+                <span>Look Book</span><span>·</span>
+            </div>
+        </section>
+
+        <!-- ============ ABOUT STUDIO ============ -->
+        <section class="about" id="about" data-testid="about-section">
+            <div class="container-fluid">
+                <div class="row gx-0 align-items-center">
+                    <div class="col-lg-1 d-none d-lg-block">
+                        <div class="vertical-label"><span>Ch. 01</span> <em>The Atelier</em></div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="about-image parallax" data-speed="-6">
+                            <img src="https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?crop=entropy&cs=srgb&fm=jpg&q=85" alt="Behind the scenes in the studio" loading="lazy" />
+                            <span class="about-image-caption">01 / Atelier · Rue de la Cendre</span>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 offset-lg-1">
+                        <div class="about-text">
+                            <span class="eyebrow">— The Studio</span>
+                            <h2 class="section-title" data-split="true">
+                                A quiet <em>obsession</em> with the way light <em>falls</em>.
+                            </h2>
+                            <p class="lead-text">
+                                Atelier Cendre is a small collective of directors, photographers and printers working between Paris and Milan. We build images the way one builds rooms — with materials, patience, and a very specific silence.
+                            </p>
+                            <p class="lead-text">
+                                Our work has appeared in editorial, on runways, in gallery walls and behind the scent of leather in campaigns for houses of couture and cinema. We do not chase trends; we chase temperature.
+                            </p>
+                            <div class="about-stats">
+                                <div><em>11</em><span>Years of practice</span></div>
+                                <div><em>240+</em><span>Editorials directed</span></div>
+                                <div><em>47</em><span>Award nominations</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="floating-glass g1" aria-hidden="true"></div>
+            <div class="floating-glass g2" aria-hidden="true"></div>
+        </section>
+
+        <!-- ============ FEATURED STORIES ============ -->
+        <section class="stories" id="stories" data-testid="stories-section">
+            <div class="section-head container-fluid">
+                <div class="row gx-0 align-items-end">
+                    <div class="col-md-7">
+                        <span class="eyebrow">— Ch. 02 · Featured</span>
+                        <h2 class="section-title" data-split="true">Stories, held <em>between</em> frames.</h2>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="filters" data-testid="stories-filters">
+                            <button class="filter active" data-filter="all" data-testid="filter-all">All</button>
+                            <button class="filter" data-filter="editorial" data-testid="filter-editorial">Editorial</button>
+                            <button class="filter" data-filter="film" data-testid="filter-film">Film</button>
+                            <button class="filter" data-filter="portrait" data-testid="filter-portrait">Portrait</button>
+                            <button class="filter" data-filter="campaign" data-testid="filter-campaign">Campaign</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="masonry" id="masonry">
+                <a href="#" class="story-card tall" data-cat="editorial" data-testid="story-1">
+                    <img src="https://images.unsplash.com/photo-1603189343302-e603f7add05a?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" />
+                    <div class="story-meta">
+                        <small>N° 01 · Editorial</small>
+                        <h3>The Language of Linen</h3>
+                        <em>Vogue Italia · SS25</em>
+                    </div>
+                </a>
+                <a href="#" class="story-card" data-cat="film" data-testid="story-2">
+                    <img src="https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" />
+                    <div class="story-meta">
+                        <small>N° 02 · Film</small>
+                        <h3>Cendre &amp; Marbre</h3>
+                        <em>Short · 07:44</em>
+                    </div>
+                </a>
+                <a href="#" class="story-card wide" data-cat="portrait" data-testid="story-3">
+                    <img src="https://images.unsplash.com/photo-1562151270-c7d22ceb586a?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" />
+                    <div class="story-meta">
+                        <small>N° 03 · Portrait</small>
+                        <h3>The Interior Rooms</h3>
+                        <em>Private Commission</em>
+                    </div>
+                </a>
+                <a href="#" class="story-card" data-cat="campaign" data-testid="story-4">
+                    <img src="https://images.unsplash.com/photo-1596993100471-c3905dafa78e?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" />
+                    <div class="story-meta">
+                        <small>N° 04 · Campaign</small>
+                        <h3>Maison Verre</h3>
+                        <em>FW24 Global</em>
+                    </div>
+                </a>
+                <a href="#" class="story-card tall" data-cat="editorial" data-testid="story-5">
+                    <img src="https://images.pexels.com/photos/15649980/pexels-photo-15649980.jpeg" alt="" loading="lazy" />
+                    <div class="story-meta">
+                        <small>N° 05 · Editorial</small>
+                        <h3>A Certain Softness</h3>
+                        <em>Numéro · 2024</em>
+                    </div>
+                </a>
+                <a href="#" class="story-card" data-cat="portrait" data-testid="story-6">
+                    <img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" />
+                    <div class="story-meta">
+                        <small>N° 06 · Portrait</small>
+                        <h3>Half-Light Sitting</h3>
+                        <em>Series · N°VII</em>
+                    </div>
+                </a>
+                <a href="#" class="story-card wide" data-cat="film" data-testid="story-7">
+                    <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" />
+                    <div class="story-meta">
+                        <small>N° 07 · Film</small>
+                        <h3>The Long Corridor</h3>
+                        <em>Documentary · 12:03</em>
+                    </div>
+                </a>
+                <a href="#" class="story-card" data-cat="campaign" data-testid="story-8">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" />
+                    <div class="story-meta">
+                        <small>N° 08 · Campaign</small>
+                        <h3>House of Ossian</h3>
+                        <em>Global · Print &amp; Film</em>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ============ PORTFOLIO HORIZONTAL ============ -->
+        <section class="portfolio" id="portfolio" data-testid="portfolio-section">
+            <div class="portfolio-intro container-fluid">
+                <div class="row gx-0">
+                    <div class="col-md-6">
+                        <span class="eyebrow">— Ch. 03 · The Room</span>
+                        <h2 class="section-title" data-split="true">Move through the room — <em>slowly</em>.</h2>
+                    </div>
+                    <div class="col-md-5 offset-md-1">
+                        <p class="lead-text">A horizontal walk through selected frames from the studio's private archive. Drag, scroll, or let it drift.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hscroll-outer" id="hscrollOuter">
+                <div class="hscroll-track" id="hscrollTrack">
+                    <article class="hs-slide" data-testid="hs-slide-1">
+                        <div class="hs-img"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                        <div class="hs-caption"><em>N° 01</em><h4>The Silver Sitting</h4><small>Paris · 2024</small></div>
+                    </article>
+                    <article class="hs-slide" data-testid="hs-slide-2">
+                        <div class="hs-img"><img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                        <div class="hs-caption"><em>N° 02</em><h4>Interior with Curtain</h4><small>Milano · 2024</small></div>
+                    </article>
+                    <article class="hs-slide" data-testid="hs-slide-3">
+                        <div class="hs-img"><img src="https://images.unsplash.com/photo-1568038479111-87bf80659645?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                        <div class="hs-caption"><em>N° 03</em><h4>Untitled, in Ash</h4><small>Series XIV</small></div>
+                    </article>
+                    <article class="hs-slide" data-testid="hs-slide-4">
+                        <div class="hs-img"><img src="https://images.unsplash.com/photo-1780399823440-6ecee7439b1a?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                        <div class="hs-caption"><em>N° 04</em><h4>The Long Coast</h4><small>Normandie · 2023</small></div>
+                    </article>
+                    <article class="hs-slide" data-testid="hs-slide-5">
+                        <div class="hs-img"><img src="https://images.unsplash.com/photo-1574015974293-817f0ebebb74?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                        <div class="hs-caption"><em>N° 05</em><h4>Object &amp; Cloth</h4><small>Still · N°IX</small></div>
+                    </article>
+                    <article class="hs-slide" data-testid="hs-slide-6">
+                        <div class="hs-img"><img src="https://images.unsplash.com/photo-1709377195538-5522ed0f9e10?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                        <div class="hs-caption"><em>N° 06</em><h4>Portrait, Half-Turned</h4><small>Private</small></div>
+                    </article>
+                    <article class="hs-slide" data-testid="hs-slide-7">
+                        <div class="hs-img"><img src="https://images.unsplash.com/photo-1758901810612-55ba2c317a53?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                        <div class="hs-caption"><em>N° 07</em><h4>Architecture, Awake</h4><small>Kyoto · 2023</small></div>
+                    </article>
+                    <article class="hs-slide" data-testid="hs-slide-8">
+                        <div class="hs-img"><img src="https://images.unsplash.com/photo-1645492693393-7c92e2ae4af9?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                        <div class="hs-caption"><em>N° 08</em><h4>Room with Column</h4><small>Series · Marbre</small></div>
+                    </article>
+                    <article class="hs-slide" data-testid="hs-slide-9">
+                        <div class="hs-img"><img src="https://images.unsplash.com/photo-1737365507770-5dccad417087?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                        <div class="hs-caption"><em>N° 09</em><h4>The Last Light</h4><small>2025</small></div>
+                    </article>
+                </div>
+                <div class="hscroll-progress"><span id="hscrollBar"></span></div>
+                <div class="hscroll-hint"><i class="bi bi-arrow-left-right"></i> Drift horizontally</div>
+            </div>
+        </section>
+
+        <!-- ============ SHOWREEL ============ -->
+        <section class="showreel" id="showreel" data-testid="showreel-section">
+            <div class="showreel-cover">
+                <img src="https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?crop=entropy&cs=srgb&fm=jpg&q=85" alt="Showreel cover" />
+                <div class="showreel-tint"></div>
+            </div>
+            <div class="showreel-content">
+                <span class="eyebrow light">— Ch. 04 · Showreel</span>
+                <h2 class="showreel-title" data-split="true">Twelve months, one <em>breath</em>.</h2>
+                <button class="play-button magnetic" id="playBtn" aria-label="Play showreel" data-testid="showreel-play">
+                    <span class="play-ring"></span>
+                    <i class="bi bi-play-fill"></i>
+                    <em>02:14</em>
+                </button>
+                <p class="showreel-meta">Directed by Léa Barré · Score by Emil H.</p>
+            </div>
+        </section>
+
+        <div class="modal-video" id="modalVideo" role="dialog" aria-hidden="true" data-testid="video-modal">
+            <button class="modal-close" id="modalClose" aria-label="Close" data-testid="modal-close"><i class="bi bi-x-lg"></i></button>
+            <div class="modal-video-inner">
+                <video controls playsinline id="modalVideoEl">
+                    <source src="https://videos.pexels.com/video-files/6981411/6981411-hd_1920_1080_25fps.mp4" type="video/mp4" />
+                    <source src="https://videos.pexels.com/video-files/855403/855403-hd_1920_1080_25fps.mp4" type="video/mp4" />
+                </video>
+            </div>
+        </div>
+
+        <!-- ============ SERVICES ============ -->
+        <section class="services" id="services" data-testid="services-section">
+            <div class="section-head container-fluid">
+                <span class="eyebrow">— Ch. 05 · Practice</span>
+                <h2 class="section-title" data-split="true">What we <em>make</em>, and how.</h2>
+            </div>
+
+            <div class="acc-timeline" id="accTimeline">
+                <div class="acc-row" data-testid="acc-1">
+                    <button class="acc-head">
+                        <em>01</em>
+                        <h3>Fashion &amp; Editorial Direction</h3>
+                        <span class="acc-tags">Vogue · Numéro · Dazed</span>
+                        <i class="bi bi-plus-lg acc-icon"></i>
+                    </button>
+                    <div class="acc-body">
+                        <div class="row gx-0">
+                            <div class="col-md-6">
+                                <p>From concept to print. We art-direct editorials with a small crew, mixing available light and hand-drawn set design. Every image is graded like a still from a film.</p>
+                                <ul class="acc-list">
+                                    <li>Creative direction &amp; story boarding</li>
+                                    <li>Casting, styling &amp; art department</li>
+                                    <li>Colour grading &amp; archival print supervision</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-5 offset-md-1">
+                                <div class="acc-img"><img src="https://images.unsplash.com/photo-1603189343302-e603f7add05a?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc-row" data-testid="acc-2">
+                    <button class="acc-head">
+                        <em>02</em>
+                        <h3>Cinematic Portraiture</h3>
+                        <span class="acc-tags">Talent · Founders · Family</span>
+                        <i class="bi bi-plus-lg acc-icon"></i>
+                    </button>
+                    <div class="acc-body">
+                        <div class="row gx-0">
+                            <div class="col-md-6">
+                                <p>Slow, quiet portrait sittings — one subject at a time, over hours instead of minutes. Made for talent, founders and private families who prefer restraint over spectacle.</p>
+                                <ul class="acc-list">
+                                    <li>Half-day &amp; full-day sittings</li>
+                                    <li>Location scouting &amp; wardrobe consult</li>
+                                    <li>Hand-printed archival prints (silver &amp; platinum)</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-5 offset-md-1">
+                                <div class="acc-img"><img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc-row" data-testid="acc-3">
+                    <button class="acc-head">
+                        <em>03</em>
+                        <h3>Brand &amp; Campaign Films</h3>
+                        <span class="acc-tags">Direction · Cinematography</span>
+                        <i class="bi bi-plus-lg acc-icon"></i>
+                    </button>
+                    <div class="acc-body">
+                        <div class="row gx-0">
+                            <div class="col-md-6">
+                                <p>Short films for houses of couture, cinema and craft. Anamorphic, sometimes hand-processed, always shaped around a single idea rather than a brief.</p>
+                                <ul class="acc-list">
+                                    <li>Concept, treatment &amp; screenplay</li>
+                                    <li>Direction of photography</li>
+                                    <li>Post &amp; original score</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-5 offset-md-1">
+                                <div class="acc-img"><img src="https://images.unsplash.com/photo-1515634928627-2a4e0dae3ddf?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc-row" data-testid="acc-4">
+                    <button class="acc-head">
+                        <em>04</em>
+                        <h3>Art Books &amp; Publishing</h3>
+                        <span class="acc-tags">Print · Edition · Object</span>
+                        <i class="bi bi-plus-lg acc-icon"></i>
+                    </button>
+                    <div class="acc-body">
+                        <div class="row gx-0">
+                            <div class="col-md-6">
+                                <p>Limited editions, produced in-house with our printer in Antwerp. Cloth-bound, foil-embossed, signed and numbered — small runs, meant to survive us.</p>
+                                <ul class="acc-list">
+                                    <li>Book design &amp; sequencing</li>
+                                    <li>Fine-art printing &amp; binding</li>
+                                    <li>Distribution to select libraries</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-5 offset-md-1">
+                                <div class="acc-img"><img src="https://images.unsplash.com/photo-1780399823440-6ecee7439b1a?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="acc-row" data-testid="acc-5">
+                    <button class="acc-head">
+                        <em>05</em>
+                        <h3>Private Commissions</h3>
+                        <span class="acc-tags">Discreet · Bespoke</span>
+                        <i class="bi bi-plus-lg acc-icon"></i>
+                    </button>
+                    <div class="acc-body">
+                        <div class="row gx-0">
+                            <div class="col-md-6">
+                                <p>By referral. Weddings understood as short documentary films, family archives, private homes and objects — treated with the same care as a museum's catalogue.</p>
+                                <ul class="acc-list">
+                                    <li>Confidential production</li>
+                                    <li>Multi-day narrative documentation</li>
+                                    <li>Custom archive boxes &amp; hand-bound albums</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-5 offset-md-1">
+                                <div class="acc-img"><img src="https://images.unsplash.com/photo-1758901810612-55ba2c317a53?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" loading="lazy" /></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PROCESS TIMELINE ============ -->
+        <section class="process" id="process" data-testid="process-section">
+            <div class="section-head container-fluid">
+                <span class="eyebrow">— Ch. 06 · Method</span>
+                <h2 class="section-title" data-split="true">A slow, <em>deliberate</em> process.</h2>
+            </div>
+
+            <div class="timeline">
+                <span class="timeline-line" aria-hidden="true"></span>
+                <div class="tl-node left" data-testid="tl-1">
+                    <div class="tl-node-dot"></div>
+                    <div class="tl-node-card">
+                        <em>Phase 01</em>
+                        <h4>The Conversation</h4>
+                        <p>Every project starts with a long conversation — often over coffee, sometimes over dinner. No pitch decks, no mood board yet.</p>
+                    </div>
+                </div>
+                <div class="tl-node right" data-testid="tl-2">
+                    <div class="tl-node-dot"></div>
+                    <div class="tl-node-card">
+                        <em>Phase 02</em>
+                        <h4>The Treatment</h4>
+                        <p>We write a short treatment — half brief, half short story. It defines the tone, the palette, and the emotional target of the work.</p>
+                    </div>
+                </div>
+                <div class="tl-node left" data-testid="tl-3">
+                    <div class="tl-node-dot"></div>
+                    <div class="tl-node-card">
+                        <em>Phase 03</em>
+                        <h4>The Room</h4>
+                        <p>Location, wardrobe, cast, light. We build the room quietly with a small crew, and rehearse the light before the subject arrives.</p>
+                    </div>
+                </div>
+                <div class="tl-node right" data-testid="tl-4">
+                    <div class="tl-node-dot"></div>
+                    <div class="tl-node-card">
+                        <em>Phase 04</em>
+                        <h4>The Sitting</h4>
+                        <p>We shoot slowly and speak little. The camera is a witness, not an interruption. We shoot fewer frames on purpose.</p>
+                    </div>
+                </div>
+                <div class="tl-node left" data-testid="tl-5">
+                    <div class="tl-node-dot"></div>
+                    <div class="tl-node-card">
+                        <em>Phase 05</em>
+                        <h4>The Print</h4>
+                        <p>Editing is done on paper — real prints, laid out on a long table. The final grade is finished by our master printer in Antwerp.</p>
+                    </div>
+                </div>
+                <div class="tl-node right" data-testid="tl-6">
+                    <div class="tl-node-dot"></div>
+                    <div class="tl-node-card">
+                        <em>Phase 06</em>
+                        <h4>The Delivery</h4>
+                        <p>Presented in person whenever possible. Every project leaves us in a hand-marked archive box — cloth, tissue, a single sheet of care notes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TESTIMONIALS ============ -->
+        <section class="testimonials" id="testimonials" data-testid="testimonials-section">
+            <div class="section-head container-fluid">
+                <div class="row gx-0 align-items-end">
+                    <div class="col-md-7">
+                        <span class="eyebrow">— Ch. 07 · Words</span>
+                        <h2 class="section-title" data-split="true">Kindly said, by <em>collaborators</em>.</h2>
+                    </div>
+                    <div class="col-md-4 offset-md-1">
+                        <p class="lead-text">Trusted by houses of couture, cinema, publishing and private families.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper testimonials-swiper" id="testimonialsSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="tm-card glass" data-testid="tm-1">
+                            <i class="bi bi-quote"></i>
+                            <p>“They arrived and the room simply went quiet. What they gave us was not a campaign, it was an artefact. We still have those prints framed at the studio.”</p>
+                            <div class="tm-person">
+                                <img src="https://images.unsplash.com/photo-1562151270-c7d22ceb586a?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" />
+                                <div>
+                                    <em>Isadora Vinh</em>
+                                    <small>Creative Director, Maison Verre</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="tm-card glass" data-testid="tm-2">
+                            <i class="bi bi-quote"></i>
+                            <p>“Léa and her team direct like a novelist writes — every frame is chosen. There is nothing decorative in the work. We were changed by the experience.”</p>
+                            <div class="tm-person">
+                                <img src="https://images.unsplash.com/photo-1596993100471-c3905dafa78e?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" />
+                                <div>
+                                    <em>Ossian Marlowe</em>
+                                    <small>Founder, House of Ossian</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="tm-card glass" data-testid="tm-3">
+                            <i class="bi bi-quote"></i>
+                            <p>“The film they made for us moved us to tears at the premiere. It felt like they had known our family for years. It is now part of our archive, forever.”</p>
+                            <div class="tm-person">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" />
+                                <div>
+                                    <em>Éliane du Roc</em>
+                                    <small>Private Commission</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="tm-card glass" data-testid="tm-4">
+                            <i class="bi bi-quote"></i>
+                            <p>“There is a particular temperature to their work. It doesn't shout — it stays. Six years later, our clients still remember the campaign.”</p>
+                            <div class="tm-person">
+                                <img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?crop=entropy&cs=srgb&fm=jpg&q=85" alt="" />
+                                <div>
+                                    <em>Reza Aatash</em>
+                                    <small>Editor-in-Chief, Numéro</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="tm-card glass" data-testid="tm-5">
+                            <i class="bi bi-quote"></i>
+                            <p>“I don't hire studios; I hire authors. Atelier Cendre is one of the very few I can call by that name.”</p>
+                            <div class="tm-person">
+                                <img src="https://images.pexels.com/photos/1066171/pexels-photo-1066171.jpeg" alt="" />
+                                <div>
+                                    <em>Camille Ferré</em>
+                                    <small>Curator, Palais Éther</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tm-nav">
+                    <button class="tm-prev" data-testid="tm-prev" aria-label="Previous"><i class="bi bi-arrow-left"></i></button>
+                    <button class="tm-next" data-testid="tm-next" aria-label="Next"><i class="bi bi-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ STATISTICS ============ -->
+        <section class="stats" id="stats" data-testid="stats-section">
+            <div class="container-fluid">
+                <div class="row gx-0">
+                    <div class="col-6 col-md-3 stat-block" data-testid="stat-1">
+                        <em class="counter" data-target="240">0</em>
+                        <span>Editorials directed</span>
+                        <i class="bi bi-camera-reels"></i>
+                    </div>
+                    <div class="col-6 col-md-3 stat-block" data-testid="stat-2">
+                        <em class="counter" data-target="47">0</em>
+                        <span>Award nominations</span>
+                        <i class="bi bi-award"></i>
+                    </div>
+                    <div class="col-6 col-md-3 stat-block" data-testid="stat-3">
+                        <em class="counter" data-target="18">0</em>
+                        <span>Countries filmed in</span>
+                        <i class="bi bi-globe-europe-africa"></i>
+                    </div>
+                    <div class="col-6 col-md-3 stat-block" data-testid="stat-4">
+                        <em class="counter" data-target="11">0</em>
+                        <span>Years of practice</span>
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ GALLERY ============ -->
+        <section class="gallery" id="gallery" data-testid="gallery-section">
+            <div class="section-head container-fluid">
+                <span class="eyebrow">— Ch. 08 · Archive</span>
+                <h2 class="section-title" data-split="true">Selected frames from the <em>archive</em>.</h2>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Populated by JS via known image list; also present as anchors for a11y -->
+            </div>
+        </section>
+
+        <div class="lightbox" id="lightbox" aria-hidden="true" data-testid="lightbox">
+            <button class="lightbox-close" id="lbClose" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+            <button class="lightbox-prev" id="lbPrev" aria-label="Previous"><i class="bi bi-chevron-left"></i></button>
+            <button class="lightbox-next" id="lbNext" aria-label="Next"><i class="bi bi-chevron-right"></i></button>
+            <div class="lightbox-inner">
+                <img id="lbImg" src="" alt="" />
+                <div class="lightbox-meta"><em id="lbIndex">01 / 12</em><span id="lbTitle">Untitled</span></div>
+            </div>
+        </div>
+
+        <!-- ============ FAQ ============ -->
+        <section class="faq" id="faq" data-testid="faq-section">
+            <div class="section-head container-fluid">
+                <div class="row gx-0 align-items-end">
+                    <div class="col-md-6">
+                        <span class="eyebrow">— Ch. 09 · Questions</span>
+                        <h2 class="section-title" data-split="true">Quietly asked, <em>fully</em> answered.</h2>
+                    </div>
+                    <div class="col-md-5 offset-md-1">
+                        <p class="lead-text">The most common questions we hear before a commission begins.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item" data-testid="faq-1">
+                    <button class="faq-head">
+                        <h4>Do you take on commercial commissions?</h4>
+                        <i class="bi bi-plus"></i>
+                    </button>
+                    <div class="faq-body">
+                        <p>Yes — for houses of couture, cinema, spirits, hotels and craft. We do not take on FMCG, cryptocurrency or political work. We commit to two commercial projects per season.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-testid="faq-2">
+                    <button class="faq-head">
+                        <h4>What is your typical lead time?</h4>
+                        <i class="bi bi-plus"></i>
+                    </button>
+                    <div class="faq-body">
+                        <p>Editorials — four to six weeks. Films — three to five months. Private commissions — one season. We do not accept rushed timelines; the work does not survive them.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-testid="faq-3">
+                    <button class="faq-head">
+                        <h4>Do you travel?</h4>
+                        <i class="bi bi-plus"></i>
+                    </button>
+                    <div class="faq-body">
+                        <p>Constantly. Half of our year is spent between Paris, Milan, New York, Kyoto and the Norwegian coast. Travel &amp; production costs are quoted separately.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-testid="faq-4">
+                    <button class="faq-head">
+                        <h4>How do you deliver the work?</h4>
+                        <i class="bi bi-plus"></i>
+                    </button>
+                    <div class="faq-body">
+                        <p>Every project leaves us in a cloth-bound archive box: signed prints, negatives, a hand-written index card and, when relevant, a full-length film master. Digital files are provided in parallel.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-testid="faq-5">
+                    <button class="faq-head">
+                        <h4>Do you offer prints for private collectors?</h4>
+                        <i class="bi bi-plus"></i>
+                    </button>
+                    <div class="faq-body">
+                        <p>Yes — small editions of ten, signed and numbered. Available through our print studio in Antwerp. Please write to us for the current catalogue.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section class="contact" id="contact" data-testid="contact-section">
+            <div class="container-fluid">
+                <div class="row gx-0">
+                    <div class="col-lg-6">
+                        <div class="contact-left">
+                            <span class="eyebrow">— Ch. 10 · Correspondence</span>
+                            <h2 class="contact-title" data-split="true">Let us <em>begin</em> a quiet <em>conversation</em>.</h2>
+                            <p class="lead-text">We reply to every letter, personally, within three working days. For urgent matters, please call.</p>
+                            <div class="contact-info">
+                                <div>
+                                    <small>Studio</small>
+                                    <p>14 Rue de la Cendre<br/>75003 Paris · France</p>
+                                </div>
+                                <div>
+                                    <small>Direct</small>
+                                    <p>hello@ateliercendre.com<br/>+33 1 42 78 09 12</p>
+                                </div>
+                                <div>
+                                    <small>Hours</small>
+                                    <p>Mon — Fri · 10:00 – 18:00 CET<br/>By appointment only</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-map" aria-hidden="true">
+                                <iframe title="Studio location" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=2.348%2C48.860%2C2.372%2C48.870&amp;layer=mapnik" style="border:0;filter:invert(0.92) hue-rotate(180deg) saturate(0.5) contrast(0.95);"></iframe>
+                            </div>
+
+                            <div class="contact-socials">
+                                <a href="#" aria-label="Instagram">Instagram <i class="bi bi-arrow-up-right"></i></a>
+                                <a href="#" aria-label="Vimeo">Vimeo <i class="bi bi-arrow-up-right"></i></a>
+                                <a href="#" aria-label="Behance">Behance <i class="bi bi-arrow-up-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 offset-lg-1">
+                        <form class="contact-form" id="contactForm" novalidate data-testid="contact-form">
+                            <div class="form-field">
+                                <input type="text" id="fName" name="name" required placeholder=" " data-testid="cf-name" />
+                                <label for="fName">Your name</label>
+                                <span class="ff-line"></span>
+                            </div>
+                            <div class="form-field">
+                                <input type="email" id="fEmail" name="email" required placeholder=" " data-testid="cf-email" />
+                                <label for="fEmail">Email</label>
+                                <span class="ff-line"></span>
+                            </div>
+                            <div class="form-field">
+                                <select id="fSubject" name="subject" required data-testid="cf-subject">
+                                    <option value="" disabled selected hidden></option>
+                                    <option>Editorial</option>
+                                    <option>Film / Campaign</option>
+                                    <option>Portrait</option>
+                                    <option>Private / Family</option>
+                                    <option>Other</option>
+                                </select>
+                                <label for="fSubject">Nature of your commission</label>
+                                <span class="ff-line"></span>
+                            </div>
+                            <div class="form-field">
+                                <textarea id="fMessage" name="message" rows="4" required placeholder=" " data-testid="cf-message"></textarea>
+                                <label for="fMessage">Tell us about the project</label>
+                                <span class="ff-line"></span>
+                            </div>
+                            <button type="submit" class="submit-btn magnetic" data-testid="cf-submit">
+                                <span class="sb-text">Send Correspondence</span>
+                                <span class="sb-arrow"><i class="bi bi-arrow-right"></i></span>
+                                <span class="sb-check"><i class="bi bi-check-lg"></i></span>
+                            </button>
+                            <p class="form-success" id="formSuccess" data-testid="form-success">Thank you. Your letter has been delivered — we will reply within three working days.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="site-footer" id="footer" data-testid="site-footer">
+            <div class="footer-marquee" aria-hidden="true">
+                <div class="marquee-track slow">
+                    <span>Available for commissions —</span><span>Spring / Summer</span><span>·</span>
+                    <span>Available for commissions —</span><span>Spring / Summer</span><span>·</span>
+                    <span>Available for commissions —</span><span>Spring / Summer</span><span>·</span>
+                </div>
+            </div>
+
+            <div class="container-fluid">
+                <div class="row gx-0">
+                    <div class="col-md-6">
+                        <h2 class="footer-word">Atelier<em>Cendre</em></h2>
+                        <p class="footer-lead">A cinematic photography &amp; film studio,<br/>working slowly, between Paris and Milano.</p>
+                    </div>
+                    <div class="col-md-3">
+                        <small>Explore</small>
+                        <ul class="footer-list">
+                            <li><a href="#about">Studio</a></li>
+                            <li><a href="#portfolio">Work</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3">
+                        <small>Newsletter</small>
+                        <p class="footer-lead small">Two letters per year — a season's opening, a season's close.</p>
+                        <form class="newsletter" id="newsletterForm" data-testid="newsletter">
+                            <input type="email" placeholder="your@email.com" required data-testid="newsletter-email" />
+                            <button type="submit" aria-label="Subscribe" class="magnetic" data-testid="newsletter-submit"><i class="bi bi-arrow-right"></i></button>
+                        </form>
+                        <p class="nl-note" id="nlNote"></p>
+                    </div>
+                </div>
+                <hr class="footer-divider" />
+                <div class="row gx-0 align-items-center footer-bottom">
+                    <div class="col-md-6"><small>© <span id="year"></span> Atelier Cendre — All frames reserved.</small></div>
+                    <div class="col-md-6 text-md-end"><small>Made with silver, ash &amp; a very quiet room.</small></div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Emergent badge preserved -->
+    <!-- <a id="emergent-badge" target="_blank" href="https://app.emergent.sh/?utm_source=emergent-badge" style="display:inline-flex !important;box-sizing:border-box;width:178px;height:40px;padding:8px 12px;align-items:center !important;gap:8px;border-radius:50px !important;background:#000 !important;position:fixed !important;bottom:16px;right:16px;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif !important;font-size:12px !important;z-index:9999 !important;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M15.5702 8.13142C15.7729 8.0412 16.0007 8.18878 15.9892 8.4103C15.8374 11.3192 14.0965 14.0405 11.2531 15.3065C8.40964 16.5725 5.2224 16.0453 2.95912 14.2117C2.78676 14.072 2.82955 13.804 3.03219 13.7137L4.95677 12.8568C5.04866 12.8159 5.15446 12.823 5.24204 12.8725C6.73377 13.7153 8.59176 13.8649 10.2772 13.1145C11.9626 12.3641 13.0947 10.8833 13.4665 9.21075C13.4883 9.11256 13.5539 9.02918 13.6457 8.98827L15.5702 8.13142Z" fill="white"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M15.3066 4.74698L15.5067 5.19653C15.5759 5.35178 15.5061 5.53366 15.3508 5.60278L1.29992 11.8586C1.14467 11.9278 0.962794 11.8579 0.893675 11.7027L0.701732 11.2716L0.693457 11.2531C-1.10317 7.21778 0.711626 2.49007 4.74692 0.693443C8.78221 -1.10318 13.51 0.711693 15.3066 4.74698ZM2.82356 8.55367C2.63552 8.63739 2.41991 8.51617 2.40853 8.31065C2.28373 6.05724 3.53858 3.85787 5.72286 2.88536C7.90715 1.91286 10.3813 2.45199 11.9724 4.05256C12.1175 4.19854 12.0633 4.43988 11.8753 4.5236L2.82356 8.55367Z" fill="white"/>
+        </svg>
+        <p style="color:#FFF !important;font-family:'Inter',sans-serif !important;font-size:13px !important;font-weight:600 !important;line-height:20px !important;margin:0 !important;white-space:nowrap !important;">Made with Emergent</p>
+    </a> -->
+
+    <!-- Bootstrap JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- GSAP core + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- Lenis smooth scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <!-- SplitType -->
+    <script src="https://unpkg.com/split-type"></script>
+    <!-- Swiper -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="/script.js"></script>
+</body>
+</html>
